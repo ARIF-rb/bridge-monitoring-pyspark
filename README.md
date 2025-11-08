@@ -27,26 +27,57 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:HADOOP_HOME\bin;$env:PATH"
 
 **Terminal 1 - Data Generator:**
 ```powershell
+cd "D:\UCP (study material)\7th semester\bda\ass2\bridge-monitoring-pyspark"
+
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot"
+$env:HADOOP_HOME = "C:\hadoop"
+$env:PATH = "$env:JAVA_HOME\bin;$env:HADOOP_HOME\bin;$env:PATH"
+
 python data_generator/data_generator.py --duration 600 --rate 1
 ```
 
 **Terminal 2 - Bronze Layer:**
 ```powershell
-python pipelines/bronze_ingest.py
+cd "D:\UCP (study material)\7th semester\bda\ass2\bridge-monitoring-pyspark"
+ 
+ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot"
+ $env:HADOOP_HOME = "C:\hadoop"
+ $env:PATH = "$env:JAVA_HOME\bin;$env:HADOOP_HOME\bin;$env:PATH"
+ 
+ python pipelines/bronze_ingest.py
 ```
 
 **Terminal 3 - Silver Layer:**
 ```powershell
-python pipelines/silver_enrichment.py
+cd "D:\UCP (study material)\7th semester\bda\ass2\bridge-monitoring-pyspark"
+
+ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot"
+ $env:HADOOP_HOME = "C:\hadoop"
+ $env:PATH = "$env:JAVA_HOME\bin;$env:HADOOP_HOME\bin;$env:PATH"
+
+ python pipelines/silver_enrichment.py
 ```
 
 **Terminal 4 - Gold Layer:**
 ```powershell
-python pipelines/gold_aggregation.py
+cd "D:\UCP (study material)\7th semester\bda\ass2\bridge-monitoring-pyspark"
+
+ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot"
+ $env:HADOOP_HOME = "C:\hadoop"
+ $env:PATH = "$env:JAVA_HOME\bin;$env:HADOOP_HOME\bin;$env:PATH"
+
+ python pipelines/gold_aggregation.py
+
 ```
 
 ### Validation
 ```powershell
+cd "D:\UCP (study material)\7th semester\bda\ass2\bridge-monitoring-pyspark"
+
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot"
+$env:HADOOP_HOME = "C:\hadoop"
+$env:PATH = "$env:JAVA_HOME\bin;$env:HADOOP_HOME\bin;$env:PATH"
+
 python validate_pipeline.py
 ```
 
